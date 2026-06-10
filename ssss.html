@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love!</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Deep, beautiful Lotus & Pink Rose Gradient */
+            background: linear-gradient(135deg, #f5a9b8 0%, #ff6b8b 45%, #d870ad 75%, #fca3b7 100%);
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Card with Entry Animation */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 40px 25px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(221, 74, 118, 0.25);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Floral Icon Pulse */
+        .lotus-rose-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(186, 45, 87, 0.4);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        /* Clean Typing Animation for Sweet Sweet */
+        .sweet-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.9rem;
+            color: #fff0f3;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid rgba(255,255,255,0.75);
+            width: 0;
+            animation: typing 2s steps(11) 1.2s forwards, blink 0.8s infinite;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: #ffffff;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 2.5s forwards;
+        }
+
+        /* Attractive Interactive Button */
+        .btn {
+            background: #ffffff;
+            color: #ff6b8b;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 3s forwards;
+        }
+
+        .btn:active {
+            transform: scale(0.92);
+            background: #fff0f2;
+        }
+
+        /* JS Generated Falling Petals Styling */
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 20px;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        /* JS Generated Tap Wave Styling */
+        .tap-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 24px;
+            transform: translate(-50%, -50%);
+            animation: popOut 0.8s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+        }
+
+        /* Keyframe Animations */
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        @keyframes typing {
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes popOut {
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+            100% { transform: translate(-50%, -100%) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="lotus-rose-icon">
+            <img src="img/mylove.jpg" width="150" height="150">
+        </div>
+        <h1>Happy Birthday!</h1>
+        <div><span class="sweet-text">Sweet Sweet</span></div>
+        <p>To the most beautiful girl in the world. May your day be as bright, lovely, and sweet as you are to me every single day. I love you! ❤️</p>
+        <button class="btn" onclick="celebrate(event)">Make a Wish</button>
+    </div>
+
+    <script>
+        // 1. Array of falling elements reflecting Lotus & Pink Rose colors
+        const petals = ['🪷', '🌸', '🌹', '💖', '✨'];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Randomly select element and properties
+            petal.innerText = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            
+            // Random sizing
+            const size = Math.random() * 15 + 15; 
+            petal.style.fontSize = size + 'px';
+            
+            // Random duration and delays for a natural look
+            const duration = Math.random() * 4 + 5; 
+            petal.style.animationDuration = duration + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.4;
+            
+            document.body.appendChild(petal);
+
+            // Remove element after it exits screen
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Generate petals continuously
+        setInterval(createPetal, 400);
+
+        // 2. Interactive Screen Tap/Touch Animation
+        window.addEventListener('click', (e) => {
+            // Prevent trigger if clicking the button
+            if(e.target.tagName === 'BUTTON') return;
+            
+            createTapHeart(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('touchstart', (e) => {
+            if(e.target.tagName === 'BUTTON') return;
+            const touch = e.touches[0];
+            createTapHeart(touch.clientX, touch.clientY);
+        });
+
+        function createTapHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('tap-heart');
+            
+            const heartTypes = ['❤️', '💖', '💝', '✨'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 800);
+        }
+
+        // 3. Button Action
+        function celebrate(e) {
+            e.stopPropagation(); // Stops double trigger from click event
+            alert("💖 Happy Birthday, My Love! May all your sweetest wishes come true today! 🎂🎉");
+        }
+    </script>
+</body>
+</html>
